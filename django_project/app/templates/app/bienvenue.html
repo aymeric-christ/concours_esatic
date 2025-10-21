@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bienvenue</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    {% load static %}
+    <link rel="stylesheet" type="text/css" href="{% static 'app/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Bienvenue, {{ inscription.prenom }} {{ inscription.nom }} !</h1>
+        <p>Votre inscription pour le concours {{ inscription.get_concours_display }} a été enregistrée.</p>
+        <a href="{% url 'telecharger_recu' inscription.pk %}">Télécharger le reçu d'inscription</a>
+    </div>
+</body>
+</html>

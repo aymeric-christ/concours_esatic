@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inscription au Concours ESATIC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    {% load static %}
+    <link rel="stylesheet" type="text/css" href="{% static 'app/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Inscription au Concours</h1>
+        <p>Remplissez le formulaire ci-dessous pour vous inscrire.</p>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="error">{{ field.errors }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit">Valider l'Inscription</button>
+        </form>
+        <div class="info">
+            <p>Assurez-vous de remplir tous les champs correctement.</p>
+            <p>Bonne chance pour votre concours !</p>
+            <p>Déjà inscrit ? <a href="{% url 'login' %}">Connectez-vous ici</a>.</p>
+        </div>
+    </div>
+</body>
+</html>
