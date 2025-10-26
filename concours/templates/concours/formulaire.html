@@ -1,0 +1,14 @@
+{% extends "concours/base.html" %} {% block title %}Formulaire{% endblock %}
+{% block content %}
+<h2 class="text-center text-2xl font-bold mb-6">Inscription</h2>
+<form method="POST" class="form-control space-y-4 items-center">
+  {% csrf_token %}
+  {{form.nom}}
+  {{form.prenom}} 
+  {{form.email}}
+  {{form.concours_souhaite}} 
+  {{form.password}}
+<button type="submit" class="btn btn-primary w-100 mx-auto block">Envoyer</button>
+
+</form>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "concours/base.html" %}
+
+{% block title %}Bienvenue{% endblock %}
+
+{% block content %}
+<h2 class="text-center text-2xl font-bold mb-6">
+    Bienvenue <span>{{ etudiant.nom }} !</span>
+</h2>
+
+<p class="text-center text-xl">
+    Votre inscription pour le concours <strong>{{ etudiant.concours_souhaite }}</strong> a été enregistrée.
+</p>
+{% endblock %}
